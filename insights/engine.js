@@ -1,4 +1,4 @@
-// Data layer: talks to the local bridge and runs RepoCanvas's own analyzer worker.
+// Data layer: talks to the local bridge and runs appXray's own analyzer worker.
 
 const WORKER_URL = '/assets/scannerWorker-BhUdcf-F.js';
 

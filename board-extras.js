@@ -1,4 +1,4 @@
-// Small additions to the RepoCanvas board (loaded from index.html):
+// Small additions to the appXray board (loaded from index.html):
 //  1. a floating "Insights" button that opens /insights.html for the project selected on the board;
 //  2. a remove (×) button on each entry of the top-left project dropdown that unlinks the project.
 // Only active when the page is served by the local bridge.
@@ -44,7 +44,7 @@
     btn.style.pointerEvents = 'none';
     fetch('/__rc_insights/forget', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: path }) })
       .then(function (r) {
-        if (r.status === 404) throw new Error('Start RepoCanvas with repocanvas.mjs to enable removing projects.');
+        if (r.status === 404) throw new Error('Start appXray with repocanvas.mjs to enable removing projects.');
         if (!r.ok) throw new Error('Could not remove the project (' + r.status + ').');
         return r.json();
       })
@@ -113,6 +113,22 @@
   }
 
   if (!/^https?:$/.test(location.protocol)) return;
+
+  // Bundles edited in place keep their hashed names, so browsers that cached them as "immutable"
+  // would keep running the old code. Bump ASSET_VERSION whenever an /assets/ file is edited.
+  var ASSET_VERSION = 'appxray-2';
+  var EDITED_ASSETS = ['/assets/index-B19i2NVc.js', '/assets/SpatialWorkspaceShell-CfEkWY7T.js', '/assets/sampleProject-BaLRInx0.js'];
+  try {
+    if (localStorage.getItem('appxray.assetVersion') !== ASSET_VERSION) {
+      Promise.all(EDITED_ASSETS.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+        .then(function () {
+          localStorage.setItem('appxray.assetVersion', ASSET_VERSION);
+          location.reload();
+        });
+      return;
+    }
+  } catch (e) { /* storage blocked: rely on the server's no-cache header */ }
+
   fetch('/api/live/status', { cache: 'no-store' })
     .then(function (r) {
       if (!r.ok) return;

@@ -1,4 +1,4 @@
-// Server-side helpers for RepoCanvas Insights, mounted into the local bridge by ../repocanvas.mjs.
+// Server-side helpers for appXray Insights, mounted into the local bridge by ../repocanvas.mjs.
 //   GET  /__rc_insights/resolve-site?url=http://localhost:3000  → which local folder serves that port
 //   POST /__rc_insights/forget {path}                            → unlink a project from the board's list
 import { execFile } from 'node:child_process';

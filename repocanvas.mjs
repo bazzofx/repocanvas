@@ -15,6 +15,12 @@ http.createServer = function createServer(...args) {
         handleInsightsRequest(req, res);
         return undefined;
       }
+      // The bridge marks /assets/* as immutable for a year, but this local copy edits some bundles
+      // in place (same file names), so make browsers revalidate them.
+      if (typeof req.url === 'string' && req.url.startsWith('/assets/')) {
+        const setHeader = res.setHeader.bind(res);
+        res.setHeader = (name, value) => setHeader(name, String(name).toLowerCase() === 'cache-control' ? 'no-cache' : value);
+      }
       return handler.call(this, req, res);
     };
   }

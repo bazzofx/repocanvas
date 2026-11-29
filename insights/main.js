@@ -1,4 +1,4 @@
-// RepoCanvas Insights — boot, project selection, routing, search and shared chrome.
+// appXray Insights — boot, project selection, routing, search and shared chrome.
 //
 // Which project is analysed:
 //   1. ?path=<folder> or ?site=<url> in the address bar (pinned), else
@@ -77,13 +77,13 @@ async function siteToFolder(site) {
   const port = portOf(site);
   const ws = await bridge.workspaces().catch(() => []);
   const known = ws.find((w) => w.devServerPort && w.devServerPort === port);
-  if (known) return { folder: known.path, via: 'RepoCanvas project' };
+  if (known) return { folder: known.path, via: 'appXray project' };
   try {
     const r = await fetch(`/__rc_insights/resolve-site?url=${encodeURIComponent(site)}`).then((x) => (x.ok ? x.json() : null));
     if (r?.ok && r.folder) return { folder: r.folder, via: `process ${r.process?.name || ''} on port ${r.port}` };
     if (r && !r.ok) return { folder: null, reason: r.reason };
   } catch { /* helper not mounted (bridge started with open.mjs directly) */ }
-  return { folder: null, reason: 'RepoCanvas could not tell which folder this site runs from.' };
+  return { folder: null, reason: 'appXray could not tell which folder this site runs from.' };
 }
 
 function rememberSite(site, folder) {
@@ -186,7 +186,7 @@ async function showPicker({ message, forSite } = {}) {
 async function forgetProject(path) {
   try {
     const r = await fetch('/__rc_insights/forget', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }) });
-    if (!r.ok) throw new Error(r.status === 404 ? 'Start RepoCanvas with repocanvas.mjs to enable removing projects.' : `Remove failed (${r.status})`);
+    if (!r.ok) throw new Error(r.status === 404 ? 'Start appXray with repocanvas.mjs to enable removing projects.' : `Remove failed (${r.status})`);
     return await r.json();
   } catch (err) {
     toast(err.message);
@@ -196,7 +196,7 @@ async function forgetProject(path) {
 
 function showBridgeMissing(err) {
   showState(
-    h('p.state-title', 'The local RepoCanvas bridge is not reachable'),
+    h('p.state-title', 'The local appXray bridge is not reachable'),
     h('p.state-sub', 'Insights reads your project through the local bridge. Start it from this folder, then reload:'),
     h('pre.snippet', { style: { textAlign: 'left', whiteSpace: 'pre-wrap' } },
       'node repocanvas.mjs --keep-alive --no-open --dist "<this folder>" "<your project>"'),
@@ -247,7 +247,7 @@ function setProject({ project, folderPath, fileCount }) {
     els.siteChip.title = `Running at ${app.site}${app.via ? ` — code found via ${app.via}` : ''}`;
   }
   renderMode();
-  document.title = `${project.name} · RepoCanvas Insights`;
+  document.title = `${project.name} · appXray Insights`;
   hideState();
   const want = location.hash.slice(1);
   route(VIEWS.some((v) => v.id === want) ? want : (app.view || 'map'));
