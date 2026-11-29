@@ -1,0 +1,32 @@
+# HTTrack mirror working files (cache, logs, placeholder images)
+hts-cache/
+hts-log.txt
+hts-err.txt
+backblue.gif
+fade.gif
+
+# Backups made while patching files
+*.bak
+*.orig
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+.npm/
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+
+# RepoCanvas local state written into watched projects
+.repocanvas/
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
