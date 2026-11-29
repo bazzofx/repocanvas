@@ -1,0 +1,14 @@
+/* appXray logo: show the light- or dark-mode artwork to match the board's colour scheme.
+   The board sets <meta name="color-scheme" content="light | dark | light dark">
+   (light dark = follow the system), so key off that meta tag like the board's own CSS does. */
+.ax-logo { position: relative; display: inline-block; }
+.ax-logo > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ax-logo > .ax-logo-dark { display: none; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ax-logo > .ax-logo-light { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ax-logo > .ax-logo-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .ax-logo > .ax-logo-light { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .ax-logo > .ax-logo-dark { display: block; }
+}

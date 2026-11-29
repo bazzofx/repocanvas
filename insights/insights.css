@@ -135,6 +135,7 @@ code, .mono { font-family: var(--font-mono); font-size: 12px; }
 .icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
 .icon-btn:hover { background: var(--surface-2); }
 [data-theme="dark"] .sun, :root:not([data-theme="dark"]) .moon { display: none; }
+[data-theme="dark"] .logo-light, :root:not([data-theme="dark"]) .logo-dark { display: none; }
 
 /* ---------- Shell ---------- */
 .shell {

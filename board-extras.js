@@ -116,7 +116,7 @@
 
   // Bundles edited in place keep their hashed names, so browsers that cached them as "immutable"
   // would keep running the old code. Bump ASSET_VERSION whenever an /assets/ file is edited.
-  var ASSET_VERSION = 'appxray-3';
+  var ASSET_VERSION = 'appxray-4';
   var EDITED_ASSETS = ['/assets/index-B19i2NVc.js', '/assets/SpatialWorkspaceShell-CfEkWY7T.js', '/assets/sampleProject-BaLRInx0.js'];
   try {
     if (localStorage.getItem('appxray.assetVersion') !== ASSET_VERSION) {
