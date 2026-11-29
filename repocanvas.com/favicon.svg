@@ -1,0 +1,12 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .rc-slab-a { fill: #161615; }
+    .rc-slab-b { fill: #D94E28; }
+    @media (prefers-color-scheme: dark) {
+      .rc-slab-a { fill: #F3F1EC; }
+      .rc-slab-b { fill: #F06A47; }
+    }
+  </style>
+  <path class="rc-slab-a" d="M4 4 H21 V18 H15 V36 H4 Z" />
+  <path class="rc-slab-b" d="M25 4 H36 V36 H19 V22 H25 Z" />
+</svg>
